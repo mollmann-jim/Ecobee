@@ -58,7 +58,7 @@ def doCmd(command, printFailure = True, debug = False):
     if debug:
         print('doCmd:command:', command)
     result = subprocess.run(command, shell = True, stdout = subprocess.PIPE, \
-                            stderr=subprocess.STDOUT, check = False)
+                            stderr=subprocess.PIPE, check = False)
     if result.returncode != 0 & printFailure:
         #print(result.stdout)
         print('Failed: RC:', result.returncode, command)
@@ -370,7 +370,8 @@ class saveEcobeeData():
                 desired = {'desiredCool' : None, 'desiredHeat' : None}
                 for HorC in desired:
                     if API.thermostatsExt[i][ERT][HorC][j] > 400:
-                       desired[HorC] = API.thermostatsExt[i][ERT][HorC][j] / 10.0
+                       #desired[HorC] = API.thermostatsExt[i][ERT][HorC][j] / 10.0
+                       desired[HorC] = None
                 values = [lastReading,
                           API.thermostatsExt[i][ERT]['runtimeDate'],
                           API.thermostatsExt[i][ERT]['runtimeInterval'],
@@ -1185,6 +1186,8 @@ class deHumidify:
         for i in Thermos:
             self.pp.pprint(self.API.thermostats[i]['name'])
             self.pp.pprint(self.API.thermostats[i]['events'])
+            print('XXXXXXXXXX debugVacation: ', hdr)
+            self.pp.pprint(self.API.thermostats[i])
 
 class TimeOfUse:
     def __init__(self, scheduler, location, HVACnode, thermostats = None , printer = None):
