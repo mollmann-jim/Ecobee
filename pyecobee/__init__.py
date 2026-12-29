@@ -188,6 +188,7 @@ class Ecobee(object):
                 "includeEvents": "true",
                 "includeWeather": "true",
                 "includeSettings": "true",
+                "includeVersion": "true",
             }
         }
         if self.include_notifications:
