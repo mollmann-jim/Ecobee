@@ -7,12 +7,15 @@ for f in $(ls -tr $LOGdir/E* | tail -3); do
     echo $f | grep -q NC
     if [[ $? -eq 0 ]]; then
 	LOC="-e 0,2771,20,1064,1384"
+	LOC="-e 0,2632,20,1200,1384"
     else
 	echo $f | grep -q SC
 	if [[ $? -eq 0 ]]; then
 	    LOC="-e 0,0,20,1064,1384"
+	    LOC="-e 0,0,20,1202,1384"
 	else
 	    LOC="-e 0,1070,20,912,1384"
+	    LOC="-e 0,1218,20,1192,1384"
 	fi
     fi
     /usr/bin/emacsclient -c +999999 $f &
